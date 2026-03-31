@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  DEVELOPER
+  TESTER
+  ADMIN
+}
+
+enum CampaignStatus {
+  PENDING_PAYMENT // Aguardando pagamento
+  ACTIVE // Paga e recrutando testadores
+  IN_PROGRESS // 14 dias em andamento
+  COMPLETED // Concluída com sucesso
+  FAILED // Falhou (não atingiu mínimo)
+  CANCELLED // Cancelada pelo dev
+  UNDER_REVIEW // Em disputa/moderação
+}
+
+enum TaskStatus {
+  ACCEPTED // Testador aceitou
+  IN_PROGRESS // Testador baixou o app, cronômetro rodando
+  PROOF_SUBMITTED // Testador enviou prova
+  COMPLETED // 14 dias cumpridos
+  FAILED // Testador desinstalou ou não cumpriu
+  ABANDONED // Testador abandonou a tarefa
+}
+
+enum TransactionType {
+  CAMPAIGN_PAYMENT // Dev pagou pela campanha
+  TESTER_PAYOUT // Pagamento ao testador
+  REFUND // Reembolso ao dev
+  PLATFORM_FEE // Comissão da plataforma
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id               String        @id @default(cuid())
+  clerkId          String        @unique
+  email            String        @unique
+  name             String?
+  role             UserRole      @default(TESTER)
+  avatarUrl        String?
+  stripeAccountId  String? // Stripe Connected Account (para receber pagamentos)
+  stripeCustomerId String? // Stripe Customer (para fazer pagamentos)
+  reputation       Float         @default(5.0) // 0-5 score
+  totalTasksDone   Int           @default(0)
+  totalTasksFailed Int           @default(0)
+  isVerified       Boolean       @default(false)
+  isBanned         Boolean       @default(false)
+
+  // Relacionamentos
+  campaigns     Campaign[]    @relation("CampaignOwner")
+  tasks         TestTask[]    @relation("TaskTester")
+  walletBalance Decimal       @default(0) @db.Decimal(10, 2)
+  transactions  Transaction[]
+  proofs        ProofOfWork[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([clerkId])
+  @@index([email])
+}
+
+model Campaign {
+  id      String @id @default(cuid())
+  ownerId String
+  owner   User   @relation("CampaignOwner", fields: [ownerId], references: [id])
+
+  // Dados do App
+  appName       String
+  appUrl        String // Link do app na Play Store ou link de teste
+  googleGroupUrl String? // Link do Google Group para testes fechados
+  instructions  String? // Instruções para o testador
+  appIconUrl    String?
+
+  // Configuração da campanha
+  totalSlots      Int     @default(25) // Vagas totais (margem de segurança)
+  minTesters      Int     @default(20) // Mínimo exigido pelo Google
+  retentionDays   Int     @default(14) // Dias de retenção
+  priceTotal      Decimal @db.Decimal(10, 2) // Valor total pago pelo dev
+  platformFee     Decimal @db.Decimal(10, 2) // Comissão da plataforma (30%)
+  testerPayout    Decimal @db.Decimal(10, 2) // Valor total para testadores (70%)
+  payoutPerTester Decimal @db.Decimal(10, 2) // Valor por testador
+
+  // Status
+  status      CampaignStatus @default(PENDING_PAYMENT)
+  startDate   DateTime? // Quando os 14 dias começaram
+  endDate     DateTime? // Data prevista de término
+  completedAt DateTime?
+
+  // Stripe
+  stripePaymentId  String? // Payment Intent do Stripe
+  stripeTransferId String? // Transfer ID (escrow)
+
+  // Relacionamentos
+  tasks        TestTask[]
+  transactions Transaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([ownerId])
+  @@index([status])
+}
+
+model TestTask {
+  id         String   @id @default(cuid())
+  campaignId String
+  campaign   Campaign @relation(fields: [campaignId], references: [id])
+  testerId   String
+  tester     User     @relation("TaskTester", fields: [testerId], references: [id])
+
+  // Status do teste
+  status      TaskStatus @default(ACCEPTED)
+  testerEmail String // E-mail Google do testador (para o dev adicionar no Console)
+  acceptedAt  DateTime   @default(now())
+  startedAt   DateTime? // Quando clicou "Comecei"
+  completedAt DateTime?
+  failedAt    DateTime?
+  failReason  String?
+
+  // Provas
+  proofs      ProofOfWork[]
+  lastProofAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([campaignId, testerId]) // Um testador por campanha
+  @@index([campaignId])
+  @@index([testerId])
+  @@index([status])
+}
+
+model ProofOfWork {
+  id     String   @id @default(cuid())
+  taskId String
+  task   TestTask @relation(fields: [taskId], references: [id])
+  userId String
+  user   User     @relation(fields: [userId], references: [id])
+
+  imageUrl         String? // URL do print/screenshot
+  verificationCode String? // Código gerado dentro do app
+  notes            String?
+  isApproved       Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@index([taskId])
+}
+
+model Transaction {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id])
+  campaignId String?
+  campaign   Campaign? @relation(fields: [campaignId], references: [id])
+
+  type        TransactionType
+  status      TransactionStatus @default(PENDING)
+  amount      Decimal           @db.Decimal(10, 2)
+  currency    String            @default("USD")
+  description String?
+
+  // Stripe
+  stripePaymentId  String?
+  stripeTransferId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([campaignId])
+}
