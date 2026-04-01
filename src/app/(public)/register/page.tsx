@@ -1,3 +1,9 @@
+import { SignUp } from "@clerk/nextjs";
+
 export default function RegisterPage() {
-  return <div>Cadastro — em construção</div>;
+  return (
+    <main className="min-h-screen flex items-center justify-center bg-background">
+      <SignUp />
+    </main>
+  );
 }

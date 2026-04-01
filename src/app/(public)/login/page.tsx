@@ -1,3 +1,9 @@
+import { SignIn } from "@clerk/nextjs";
+
 export default function LoginPage() {
-  return <div>Login — em construção</div>;
+  return (
+    <main className="min-h-screen flex items-center justify-center bg-background">
+      <SignIn />
+    </main>
+  );
 }
