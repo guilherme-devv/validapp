@@ -1,6 +1,8 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
   output: "standalone",
+  serverExternalPackages: ["@prisma/client"],
   images: {
     remotePatterns: [
       {
@@ -12,9 +14,6 @@ const nextConfig = {
         hostname: "images.clerk.dev",
       },
     ],
-  },
-  experimental: {
-    serverComponentsExternalPackages: ["@prisma/client"],
   },
 };
 

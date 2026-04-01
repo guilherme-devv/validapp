@@ -1,7 +1,8 @@
-export default function CampaignDetailPage({
+export default async function CampaignDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  return <div>Campanha {params.id} — em construção</div>;
+  const { id } = await params;
+  return <div>Campanha {id} — em construção</div>;
 }

@@ -1,7 +1,8 @@
-export default function TaskDetailPage({
+export default async function TaskDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  return <div>Tarefa {params.id} — em construção</div>;
+  const { id } = await params;
+  return <div>Tarefa {id} — em construção</div>;
 }
