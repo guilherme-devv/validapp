@@ -1,0 +1,278 @@
+{
+  "nav": {
+    "signIn": "Entrar",
+    "getStarted": "Começar agora"
+  },
+  "hero": {
+    "tagline": "Chega de mendigar testes no Reddit e no Facebook.",
+    "headlineBefore": "Publique seu app na Play Store sem sofrer com a regra dos",
+    "headlineHighlight": "20 testadores",
+    "headlineAfter": ".",
+    "subheadline": "O ValidApp recruta, gerencia e garante os 20 testadores reais engajados por 14 dias para a sua conta de desenvolvedor.",
+    "cta": "Iniciar Minha Campanha (A partir de $30)",
+    "microcopy": "Sem bots. Usuários reais com dispositivos Android verificados."
+  },
+  "problemSolution": {
+    "title": "A pior parte de lançar um app não é o código. É a aprovação.",
+    "withoutTitle": "Sem o ValidApp",
+    "withTitle": "Com o ValidApp",
+    "without": [
+      "Dias perdidos no Reddit, Facebook e grupos de WhatsApp",
+      "Testadores somem depois de 2 dias e zeram o contador",
+      "Impossível acompanhar quem ainda tem o app instalado",
+      "Atraso de semanas no lançamento do produto",
+      "Estresse e incerteza no processo inteiro"
+    ],
+    "with": [
+      "Testadores reais recrutados e verificados automaticamente",
+      "Monitoramento contínuo dos 14 dias de retenção",
+      "Painel em tempo real com status de cada testador",
+      "Margem de segurança de 25 vagas para garantir os 20",
+      "Dinheiro liberado só depois dos 14 dias comprovados"
+    ]
+  },
+  "howItWorks": {
+    "title": "Como funciona",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Cadastre seu App e pague",
+        "desc": "Crie sua campanha em menos de 5 minutos. Informe o link do app, adicione instruções e pague com cartão via Stripe."
+      },
+      {
+        "step": "02",
+        "title": "Nós recrutamos os testadores",
+        "desc": "A plataforma exibe sua campanha para testadores verificados. Eles se inscrevem, você copia os e-mails e adiciona no Google Play Console."
+      },
+      {
+        "step": "03",
+        "title": "14 dias no piloto automático",
+        "desc": "O sistema monitora cada testador, envia lembretes automáticos e coleta provas de instalação. Seu app fica aprovado."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Preço simples e transparente",
+    "subtitle": "Um plano único. Sem surpresas.",
+    "planName": "Campanha Completa",
+    "price": "$30",
+    "perCampaign": "por campanha",
+    "features": [
+      "25 vagas (margem de segurança)",
+      "Mínimo garantido de 20 testadores",
+      "Painel de acompanhamento em tempo real",
+      "Monitoramento de 14 dias",
+      "Lembretes automáticos por e-mail",
+      "Suporte via plataforma"
+    ],
+    "cta": "Iniciar Minha Campanha"
+  },
+  "faq": {
+    "title": "Perguntas frequentes",
+    "items": [
+      {
+        "q": "Isso viola as regras do Google Play?",
+        "a": "Não. O ValidApp conecta desenvolvedores com testadores reais que voluntariamente instalam e usam o app. Isso é equivalente a um programa de QA pago — prática comum e permitida pelo Google."
+      },
+      {
+        "q": "E se um testador desinstalar o app antes dos 14 dias?",
+        "a": "Por isso recrutamos 25 testadores para garantir os 20 mínimos. Se mesmo assim não atingirmos o mínimo, você recebe reembolso proporcional."
+      },
+      {
+        "q": "Como sei que os testadores são reais?",
+        "a": "Todos os testadores se cadastram com Google OAuth e verificam um dispositivo Android real. O sistema coleta prints e códigos de verificação como prova de instalação."
+      },
+      {
+        "q": "Como os testadores recebem?",
+        "a": "Via Stripe Connect. Após a campanha ser concluída, o saldo cai na carteira do testador na plataforma e ele pode sacar para sua conta bancária."
+      },
+      {
+        "q": "Posso acompanhar o progresso em tempo real?",
+        "a": "Sim. No painel do desenvolvedor você vê o status de cada testador, quantos dias faltam, quais já enviaram provas e quais estão atrasados."
+      }
+    ]
+  },
+  "footerCta": {
+    "title": "Tem um celular Android e quer ganhar dinheiro testando apps?",
+    "subtitle": "Torne-se um Testador ValidApp. Instale apps, use por 14 dias e receba direto na sua conta.",
+    "cta": "Quero ser Testador"
+  },
+  "footer": {
+    "rights": "© 2026 ValidApp. Todos os direitos reservados."
+  },
+  "dashboard": {
+    "dev": {
+      "greeting": "Olá, {name}",
+      "subtitle": "Gerencie suas campanhas de testadores.",
+      "newCampaign": "+ Nova Campanha",
+      "stats": {
+        "total": "Total de campanhas",
+        "active": "Ativas",
+        "completed": "Concluídas",
+        "pending": "Aguardando pagamento"
+      },
+      "recentCampaigns": "Campanhas recentes",
+      "viewAll": "Ver todas",
+      "empty": {
+        "title": "Nenhuma campanha ainda",
+        "subtitle": "Crie sua primeira campanha e comece a recrutar testadores.",
+        "cta": "Criar Campanha"
+      },
+      "table": {
+        "app": "App",
+        "status": "Status",
+        "createdAt": "Criada em",
+        "view": "Ver"
+      }
+    },
+    "tester": {
+      "greeting": "Olá, {name}",
+      "subtitle": "Acompanhe suas tarefas e ganhos.",
+      "stats": {
+        "active": "Tarefas ativas",
+        "completed": "Concluídas",
+        "balance": "Saldo disponível",
+        "reputation": "Reputação"
+      },
+      "recentTasks": "Tarefas recentes",
+      "viewAll": "Ver todas",
+      "empty": {
+        "title": "Nenhuma tarefa ainda",
+        "subtitle": "Explore a vitrine de tarefas disponíveis e comece a ganhar.",
+        "cta": "Ver Tarefas Disponíveis"
+      },
+      "acceptedAt": "Aceita em {date}",
+      "view": "Ver →"
+    },
+    "admin": {
+      "title": "Painel Administrativo",
+      "subtitle": "Visão geral da plataforma.",
+      "stats": {
+        "users": "Usuários",
+        "campaigns": "Campanhas",
+        "active": "Ativas",
+        "disputes": "Em disputa"
+      },
+      "links": {
+        "campaigns": "Moderação de Campanhas",
+        "campaignsDesc": "Revise e gerencie todas as campanhas da plataforma.",
+        "disputes": "Resolução de Disputas",
+        "disputesDesc": "{count} disputa(s) aguardando análise."
+      }
+    },
+    "campaigns": {
+      "title": "Minhas Campanhas",
+      "total": "{count} campanha(s) no total",
+      "empty": {
+        "title": "Nenhuma campanha criada ainda",
+        "subtitle": "Crie sua primeira campanha para começar a recrutar testadores.",
+        "cta": "Criar Campanha"
+      },
+      "testers": "{count} testador(es)",
+      "createdAt": "Criada em {date}",
+      "details": "Detalhes →"
+    },
+    "newCampaign": {
+      "title": "Nova Campanha",
+      "subtitle": "Preencha os dados do seu app e inicie o recrutamento de testadores.",
+      "placeholder": "Formulário de criação de campanha",
+      "milestone": "Disponível no Milestone 3 (integração com Stripe)."
+    },
+    "tasks": {
+      "title": "Tarefas Disponíveis",
+      "subtitle": "Apps precisando de testadores agora. Aceite uma tarefa e comece a ganhar.",
+      "empty": {
+        "title": "Nenhuma tarefa disponível no momento",
+        "subtitle": "Volte em breve — novos apps são adicionados regularmente."
+      },
+      "spotsLeft": "{count} vaga(s) restante(s)",
+      "payout": "~${amount} por testador",
+      "view": "Ver Tarefa"
+    },
+    "wallet": {
+      "title": "Carteira",
+      "subtitle": "Seu saldo e histórico de transações.",
+      "available": "Saldo disponível",
+      "withdraw": "Sacar",
+      "withdrawTooltip": "Saque disponível no Milestone 3",
+      "history": "Histórico de transações",
+      "empty": "Nenhuma transação ainda.",
+      "table": {
+        "type": "Tipo",
+        "date": "Data",
+        "amount": "Valor",
+        "status": "Status"
+      }
+    },
+    "adminCampaigns": {
+      "title": "Moderação de Campanhas",
+      "total": "{count} campanha(s) no total",
+      "empty": "Nenhuma campanha registrada.",
+      "table": {
+        "app": "App",
+        "dev": "Dev",
+        "testers": "Testadores",
+        "status": "Status",
+        "createdAt": "Criada"
+      }
+    },
+    "disputes": {
+      "title": "Resolução de Disputas",
+      "total": "{count} disputa(s) aguardando análise",
+      "empty": {
+        "title": "Nenhuma disputa no momento",
+        "subtitle": "Quando um desenvolvedor abrir uma disputa, ela aparecerá aqui."
+      },
+      "dev": "Dev: {name}",
+      "testers": "{count} testador(es)",
+      "updatedAt": "Atualizada em {date}",
+      "milestone": "Resolução manual de disputas disponível no Milestone 3.",
+      "status": "Em revisão"
+    },
+    "layout": {
+      "nav": {
+        "dashboard": "Dashboard",
+        "campaigns": "Campanhas",
+        "newCampaign": "Nova Campanha",
+        "tasks": "Tarefas",
+        "wallet": "Carteira",
+        "adminCampaigns": "Campanhas",
+        "disputes": "Disputas"
+      },
+      "roles": {
+        "DEVELOPER": "Desenvolvedor",
+        "TESTER": "Testador",
+        "ADMIN": "Admin"
+      }
+    }
+  },
+  "campaignStatus": {
+    "PENDING_PAYMENT": "Aguardando pagamento",
+    "ACTIVE": "Recrutando",
+    "IN_PROGRESS": "Em andamento",
+    "COMPLETED": "Concluída",
+    "FAILED": "Falhou",
+    "CANCELLED": "Cancelada",
+    "UNDER_REVIEW": "Em revisão"
+  },
+  "taskStatus": {
+    "ACCEPTED": "Aceita",
+    "IN_PROGRESS": "Em andamento",
+    "PROOF_SUBMITTED": "Prova enviada",
+    "COMPLETED": "Concluída",
+    "FAILED": "Falhou",
+    "ABANDONED": "Abandonada"
+  },
+  "transactionType": {
+    "CAMPAIGN_PAYMENT": "Pagamento de campanha",
+    "TESTER_PAYOUT": "Recebimento de tarefa",
+    "REFUND": "Reembolso",
+    "PLATFORM_FEE": "Taxa da plataforma"
+  },
+  "transactionStatus": {
+    "PENDING": "Pendente",
+    "COMPLETED": "Concluída",
+    "FAILED": "Falhou",
+    "REFUNDED": "Reembolsada"
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "nav": {
+    "signIn": "Sign In",
+    "getStarted": "Get Started"
+  },
+  "hero": {
+    "tagline": "Stop begging for testers on Reddit and Facebook.",
+    "headlineBefore": "Publish your app on the Play Store without struggling with the",
+    "headlineHighlight": "20 testers",
+    "headlineAfter": " rule.",
+    "subheadline": "ValidApp recruits, manages, and guarantees 20 real testers engaged for 14 days for your developer account.",
+    "cta": "Start My Campaign (From $30)",
+    "microcopy": "No bots. Real users with verified Android devices."
+  },
+  "problemSolution": {
+    "title": "The worst part of launching an app isn't the code. It's the approval.",
+    "withoutTitle": "Without ValidApp",
+    "withTitle": "With ValidApp",
+    "without": [
+      "Days wasted on Reddit, Facebook, and WhatsApp groups",
+      "Testers disappear after 2 days and reset the counter",
+      "Impossible to track who still has the app installed",
+      "Weeks of delay in your product launch",
+      "Stress and uncertainty throughout the entire process"
+    ],
+    "with": [
+      "Real testers recruited and verified automatically",
+      "Continuous monitoring of the 14-day retention period",
+      "Real-time dashboard with each tester's status",
+      "25-slot safety margin to guarantee the 20 minimum",
+      "Money released only after the 14 days are proven"
+    ]
+  },
+  "howItWorks": {
+    "title": "How it works",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Register your App and pay",
+        "desc": "Create your campaign in less than 5 minutes. Enter your app link, add instructions, and pay by card via Stripe."
+      },
+      {
+        "step": "02",
+        "title": "We recruit the testers",
+        "desc": "The platform shows your campaign to verified testers. They sign up, you copy the emails and add them to the Google Play Console."
+      },
+      {
+        "step": "03",
+        "title": "14 days on autopilot",
+        "desc": "The system monitors each tester, sends automatic reminders, and collects proof of installation. Your app gets approved."
+      }
+    ]
+  },
+  "pricing": {
+    "title": "Simple and transparent pricing",
+    "subtitle": "One plan. No surprises.",
+    "planName": "Full Campaign",
+    "price": "$30",
+    "perCampaign": "per campaign",
+    "features": [
+      "25 slots (safety margin)",
+      "Guaranteed minimum of 20 testers",
+      "Real-time tracking dashboard",
+      "14-day monitoring",
+      "Automatic email reminders",
+      "Platform support"
+    ],
+    "cta": "Start My Campaign"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "q": "Does this violate Google Play rules?",
+        "a": "No. ValidApp connects developers with real testers who voluntarily install and use the app. This is equivalent to a paid QA program — a common practice permitted by Google."
+      },
+      {
+        "q": "What if a tester uninstalls the app before 14 days?",
+        "a": "That's why we recruit 25 testers to guarantee the 20 minimum. If we still don't reach the minimum, you receive a proportional refund."
+      },
+      {
+        "q": "How do I know the testers are real?",
+        "a": "All testers sign up with Google OAuth and verify a real Android device. The system collects screenshots and verification codes as proof of installation."
+      },
+      {
+        "q": "How do testers get paid?",
+        "a": "Via Stripe Connect. After the campaign is completed, the balance is added to the tester's wallet on the platform and they can withdraw to their bank account."
+      },
+      {
+        "q": "Can I track progress in real time?",
+        "a": "Yes. In the developer dashboard you can see each tester's status, how many days are left, which ones have submitted proof, and which ones are behind."
+      }
+    ]
+  },
+  "footerCta": {
+    "title": "Have an Android phone and want to earn money testing apps?",
+    "subtitle": "Become a ValidApp Tester. Install apps, use them for 14 days, and get paid directly to your account.",
+    "cta": "Become a Tester"
+  },
+  "footer": {
+    "rights": "© 2026 ValidApp. All rights reserved."
+  },
+  "dashboard": {
+    "dev": {
+      "greeting": "Hello, {name}",
+      "subtitle": "Manage your tester campaigns.",
+      "newCampaign": "+ New Campaign",
+      "stats": {
+        "total": "Total campaigns",
+        "active": "Active",
+        "completed": "Completed",
+        "pending": "Pending payment"
+      },
+      "recentCampaigns": "Recent campaigns",
+      "viewAll": "View all",
+      "empty": {
+        "title": "No campaigns yet",
+        "subtitle": "Create your first campaign and start recruiting testers.",
+        "cta": "Create Campaign"
+      },
+      "table": {
+        "app": "App",
+        "status": "Status",
+        "createdAt": "Created at",
+        "view": "View"
+      }
+    },
+    "tester": {
+      "greeting": "Hello, {name}",
+      "subtitle": "Track your tasks and earnings.",
+      "stats": {
+        "active": "Active tasks",
+        "completed": "Completed",
+        "balance": "Available balance",
+        "reputation": "Reputation"
+      },
+      "recentTasks": "Recent tasks",
+      "viewAll": "View all",
+      "empty": {
+        "title": "No tasks yet",
+        "subtitle": "Browse available tasks and start earning.",
+        "cta": "View Available Tasks"
+      },
+      "acceptedAt": "Accepted on {date}",
+      "view": "View →"
+    },
+    "admin": {
+      "title": "Admin Dashboard",
+      "subtitle": "Platform overview.",
+      "stats": {
+        "users": "Users",
+        "campaigns": "Campaigns",
+        "active": "Active",
+        "disputes": "In dispute"
+      },
+      "links": {
+        "campaigns": "Campaign Moderation",
+        "campaignsDesc": "Review and manage all platform campaigns.",
+        "disputes": "Dispute Resolution",
+        "disputesDesc": "{count} dispute(s) awaiting review."
+      }
+    },
+    "campaigns": {
+      "title": "My Campaigns",
+      "total": "{count} campaign(s) total",
+      "empty": {
+        "title": "No campaigns created yet",
+        "subtitle": "Create your first campaign to start recruiting testers.",
+        "cta": "Create Campaign"
+      },
+      "testers": "{count} tester(s)",
+      "createdAt": "Created on {date}",
+      "details": "Details →"
+    },
+    "newCampaign": {
+      "title": "New Campaign",
+      "subtitle": "Fill in your app details and start recruiting testers.",
+      "placeholder": "Campaign creation form",
+      "milestone": "Available in Milestone 3 (Stripe integration)."
+    },
+    "tasks": {
+      "title": "Available Tasks",
+      "subtitle": "Apps looking for testers right now. Accept a task and start earning.",
+      "empty": {
+        "title": "No tasks available right now",
+        "subtitle": "Check back soon — new apps are added regularly."
+      },
+      "spotsLeft": "{count} spot(s) remaining",
+      "payout": "~${amount} per tester",
+      "view": "View Task"
+    },
+    "wallet": {
+      "title": "Wallet",
+      "subtitle": "Your balance and transaction history.",
+      "available": "Available balance",
+      "withdraw": "Withdraw",
+      "withdrawTooltip": "Withdrawal available in Milestone 3",
+      "history": "Transaction history",
+      "empty": "No transactions yet.",
+      "table": {
+        "type": "Type",
+        "date": "Date",
+        "amount": "Amount",
+        "status": "Status"
+      }
+    },
+    "adminCampaigns": {
+      "title": "Campaign Moderation",
+      "total": "{count} campaign(s) total",
+      "empty": "No campaigns registered.",
+      "table": {
+        "app": "App",
+        "dev": "Dev",
+        "testers": "Testers",
+        "status": "Status",
+        "createdAt": "Created"
+      }
+    },
+    "disputes": {
+      "title": "Dispute Resolution",
+      "total": "{count} dispute(s) awaiting review",
+      "empty": {
+        "title": "No disputes at the moment",
+        "subtitle": "When a developer opens a dispute, it will appear here."
+      },
+      "dev": "Dev: {name}",
+      "testers": "{count} tester(s)",
+      "updatedAt": "Updated on {date}",
+      "milestone": "Manual dispute resolution available in Milestone 3.",
+      "status": "Under Review"
+    },
+    "layout": {
+      "nav": {
+        "dashboard": "Dashboard",
+        "campaigns": "Campaigns",
+        "newCampaign": "New Campaign",
+        "tasks": "Tasks",
+        "wallet": "Wallet",
+        "adminCampaigns": "Campaigns",
+        "disputes": "Disputes"
+      },
+      "roles": {
+        "DEVELOPER": "Developer",
+        "TESTER": "Tester",
+        "ADMIN": "Admin"
+      }
+    }
+  },
+  "campaignStatus": {
+    "PENDING_PAYMENT": "Pending payment",
+    "ACTIVE": "Recruiting",
+    "IN_PROGRESS": "In progress",
+    "COMPLETED": "Completed",
+    "FAILED": "Failed",
+    "CANCELLED": "Cancelled",
+    "UNDER_REVIEW": "Under review"
+  },
+  "taskStatus": {
+    "ACCEPTED": "Accepted",
+    "IN_PROGRESS": "In progress",
+    "PROOF_SUBMITTED": "Proof submitted",
+    "COMPLETED": "Completed",
+    "FAILED": "Failed",
+    "ABANDONED": "Abandoned"
+  },
+  "transactionType": {
+    "CAMPAIGN_PAYMENT": "Campaign payment",
+    "TESTER_PAYOUT": "Task earnings",
+    "REFUND": "Refund",
+    "PLATFORM_FEE": "Platform fee"
+  },
+  "transactionStatus": {
+    "PENDING": "Pending",
+    "COMPLETED": "Completed",
+    "FAILED": "Failed",
+    "REFUNDED": "Refunded"
+  }
+}

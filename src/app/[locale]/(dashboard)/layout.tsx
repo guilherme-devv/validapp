@@ -2,54 +2,47 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { UserButton } from "@clerk/nextjs";
+import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { UserRole } from "@prisma/client";
-
-async function getNavLinks(role: UserRole) {
-  switch (role) {
-    case UserRole.DEVELOPER:
-      return [
-        { href: "/dev", label: "Dashboard" },
-        { href: "/dev/campaigns", label: "Campanhas" },
-        { href: "/dev/campaigns/new", label: "Nova Campanha" },
-      ];
-    case UserRole.TESTER:
-      return [
-        { href: "/tester", label: "Dashboard" },
-        { href: "/tester/tasks", label: "Tarefas" },
-        { href: "/tester/wallet", label: "Carteira" },
-      ];
-    case UserRole.ADMIN:
-      return [
-        { href: "/admin", label: "Dashboard" },
-        { href: "/admin/campaigns", label: "Campanhas" },
-        { href: "/admin/disputes", label: "Disputas" },
-      ];
-  }
-}
+import LocaleSwitcher from "@/components/shared/LocaleSwitcher";
 
 export default async function DashboardLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
   const { userId } = await auth();
   if (!userId) redirect("/login");
+
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "dashboard.layout" });
 
   const user = await prisma.user.findUnique({
     where: { clerkId: userId },
     select: { role: true, name: true },
   });
 
-  // Novo usuário ainda não sincronizado via webhook — redirecionar para onboarding futuramente
-  // Por ora, exibe o layout com role padrão TESTER
   const role = user?.role ?? UserRole.TESTER;
-  const navLinks = await getNavLinks(role);
 
-  const roleLabel: Record<UserRole, string> = {
-    DEVELOPER: "Desenvolvedor",
-    TESTER: "Testador",
-    ADMIN: "Admin",
+  const navLinks: Record<UserRole, { href: string; label: string }[]> = {
+    DEVELOPER: [
+      { href: "/dev", label: t("nav.dashboard") },
+      { href: "/dev/campaigns", label: t("nav.campaigns") },
+      { href: "/dev/campaigns/new", label: t("nav.newCampaign") },
+    ],
+    TESTER: [
+      { href: "/tester", label: t("nav.dashboard") },
+      { href: "/tester/tasks", label: t("nav.tasks") },
+      { href: "/tester/wallet", label: t("nav.wallet") },
+    ],
+    ADMIN: [
+      { href: "/admin", label: t("nav.dashboard") },
+      { href: "/admin/campaigns", label: t("nav.adminCampaigns") },
+      { href: "/admin/disputes", label: t("nav.disputes") },
+    ],
   };
 
   return (
@@ -61,7 +54,7 @@ export default async function DashboardLayout({
               ValidApp
             </Link>
             <nav className="hidden md:flex items-center gap-6">
-              {navLinks.map(({ href, label }) => (
+              {navLinks[role].map(({ href, label }) => (
                 <Link
                   key={href}
                   href={href}
@@ -73,8 +66,9 @@ export default async function DashboardLayout({
             </nav>
           </div>
           <div className="flex items-center gap-4">
+            <LocaleSwitcher />
             <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-              {roleLabel[role]}
+              {t(`roles.${role}`)}
             </span>
             <UserButton />
           </div>

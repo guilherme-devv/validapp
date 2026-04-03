@@ -1,49 +1,47 @@
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
 import { CampaignStatus } from "@prisma/client";
 
-export default async function TesterTasksPage() {
+export default async function TesterTasksPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   const { userId } = await auth();
   if (!userId) redirect("/login");
+
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "dashboard.tasks" });
 
   const user = await prisma.user.findUnique({ where: { clerkId: userId } });
   if (!user) redirect("/login");
 
-  // Campanhas ativas abertas para recrutamento, excluindo as que o testador já participa
-  const alreadyInCampaigns = await prisma.testTask.findMany({
+  const alreadyIn = await prisma.testTask.findMany({
     where: { testerId: user.id },
     select: { campaignId: true },
   });
-  const excludedIds = alreadyInCampaigns.map((t) => t.campaignId);
+  const excludedIds = alreadyIn.map((t) => t.campaignId);
 
   const campaigns = await prisma.campaign.findMany({
-    where: {
-      status: CampaignStatus.ACTIVE,
-      id: { notIn: excludedIds },
-    },
+    where: { status: CampaignStatus.ACTIVE, id: { notIn: excludedIds } },
     orderBy: { createdAt: "desc" },
-    include: {
-      _count: { select: { tasks: true } },
-    },
+    include: { _count: { select: { tasks: true } } },
   });
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Tarefas Disponíveis</h1>
-        <p className="text-muted-foreground mt-1">
-          Apps precisando de testadores agora. Aceite uma tarefa e comece a ganhar.
-        </p>
+        <h1 className="text-2xl font-bold">{t("title")}</h1>
+        <p className="text-muted-foreground mt-1">{t("subtitle")}</p>
       </div>
 
       {campaigns.length === 0 ? (
         <div className="border border-dashed border-border rounded-xl p-12 text-center">
-          <p className="font-semibold mb-2">Nenhuma tarefa disponível no momento</p>
-          <p className="text-sm text-muted-foreground">
-            Volte em breve — novos apps são adicionados regularmente.
-          </p>
+          <p className="font-semibold mb-2">{t("empty.title")}</p>
+          <p className="text-sm text-muted-foreground">{t("empty.subtitle")}</p>
         </div>
       ) : (
         <div className="grid gap-4">
@@ -57,20 +55,17 @@ export default async function TesterTasksPage() {
                 <div className="space-y-1">
                   <p className="font-semibold text-lg">{c.appName}</p>
                   <p className="text-sm text-muted-foreground">
-                    {spotsLeft} vaga(s) restante(s) · ~$
-                    {Number(c.payoutPerTester).toFixed(2)} por testador
+                    {t("spotsLeft", { count: spotsLeft })} · {t("payout", { amount: Number(c.payoutPerTester).toFixed(2) })}
                   </p>
                   {c.instructions && (
-                    <p className="text-sm text-muted-foreground line-clamp-1">
-                      {c.instructions}
-                    </p>
+                    <p className="text-sm text-muted-foreground line-clamp-1">{c.instructions}</p>
                   )}
                 </div>
                 <Link
                   href={`/tester/tasks/${c.id}`}
                   className="bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors shrink-0 ml-4"
                 >
-                  Ver Tarefa
+                  {t("view")}
                 </Link>
               </div>
             );
