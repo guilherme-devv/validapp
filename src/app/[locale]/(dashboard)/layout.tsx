@@ -1,4 +1,4 @@
-import { auth } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { UserButton } from "@clerk/nextjs";
@@ -20,10 +20,28 @@ export default async function DashboardLayout({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "dashboard.layout" });
 
-  const user = await prisma.user.findUnique({
+  let user = await prisma.user.findUnique({
     where: { clerkId: userId },
     select: { role: true, name: true },
   });
+
+  if (!user) {
+    const clerkUser = await currentUser();
+    if (clerkUser) {
+      const primaryEmail = clerkUser.emailAddresses.find(
+        (e) => e.id === clerkUser.primaryEmailAddressId
+      )?.emailAddress;
+      if (primaryEmail) {
+        const name = [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(" ") || null;
+        user = await prisma.user.upsert({
+          where: { clerkId: userId },
+          create: { clerkId: userId, email: primaryEmail, name, avatarUrl: clerkUser.imageUrl, role: UserRole.TESTER },
+          update: {},
+          select: { role: true, name: true },
+        });
+      }
+    }
+  }
 
   const role = user?.role ?? UserRole.TESTER;
 

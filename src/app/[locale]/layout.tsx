@@ -31,7 +31,10 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      signInUrl="/login"
+      signUpUrl="/register"
+    >
       <html lang={locale} className="dark">
         <body className={inter.className}>
           <NextIntlClientProvider messages={messages}>

@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import {
   CheckCircle,
@@ -10,9 +10,25 @@ import {
   ChevronDown,
 } from "lucide-react";
 import LocaleSwitcher from "@/components/shared/LocaleSwitcher";
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import { UserRole } from "@prisma/client";
 
-export default function HomePage() {
-  const t = useTranslations();
+export default async function HomePage() {
+  const { userId } = await auth();
+
+  if (userId) {
+    const user = await prisma.user.findUnique({
+      where: { clerkId: userId },
+      select: { role: true },
+    });
+    const role = user?.role ?? UserRole.TESTER;
+    const dashboardPath = role === UserRole.DEVELOPER ? "/dev" : role === UserRole.ADMIN ? "/admin" : "/tester";
+    redirect(dashboardPath);
+  }
+
+  const t = await getTranslations();
 
   const problemItems = t.raw("problemSolution.without") as string[];
   const solutionItems = t.raw("problemSolution.with") as string[];

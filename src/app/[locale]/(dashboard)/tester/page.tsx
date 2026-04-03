@@ -30,7 +30,7 @@ export default async function TesterDashboardPage({
     },
   });
 
-  if (!user) redirect("/login");
+  if (!user) redirect("/tester");
 
   const tasks = user.tasks;
   const active = tasks.filter(
