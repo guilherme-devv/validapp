@@ -20,14 +20,13 @@ services:
     restart: always
     depends_on:
       - validapp-db
+    command: sh -c "node node_modules/prisma/build/index.js migrate deploy && node server.js"
     ports:
       - "3000:3000"
+    env_file:
+      - .env
     environment:
       - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-sua_senha_segura}@validapp-db:5432/${POSTGRES_DB:-validapp}
-      - NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
-      - CLERK_SECRET_KEY=${CLERK_SECRET_KEY}
-      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
-      - NEXT_PUBLIC_STRIPE_PUBLIC_KEY=${NEXT_PUBLIC_STRIPE_PUBLIC_KEY}
 
 volumes:
   validapp_pgdata:

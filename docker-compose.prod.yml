@@ -18,6 +18,7 @@ services:
     restart: always
     depends_on:
       - validapp-db
+    command: sh -c "node node_modules/prisma/build/index.js migrate deploy && node server.js"
     ports:
       - "3000:3000"
     environment:
