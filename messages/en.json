@@ -160,6 +160,36 @@
         "disputesDesc": "{count} dispute(s) awaiting review."
       }
     },
+    "campaignDetail": {
+      "paymentSuccess": "Payment confirmed! Your campaign is active and visible to testers.",
+      "viewApp": "View App",
+      "viewGroup": "View Google Group",
+      "instructions": "Instructions for testers",
+      "testers": "Enrolled testers",
+      "noTesters": "No testers enrolled yet. Your campaign is visible in the marketplace.",
+      "copyEmail": "Copy email",
+      "createdAt": "Created on {date}",
+      "stats": {
+        "testers": "Testers",
+        "active": "In progress",
+        "completed": "Completed"
+      },
+      "table": {
+        "email": "Google Play Email",
+        "name": "Name",
+        "status": "Status",
+        "acceptedAt": "Joined on"
+      },
+      "actions": {
+        "complete": "Mark as Completed",
+        "completing": "Completing...",
+        "dispute": "Open Dispute",
+        "disputing": "Opening...",
+        "confirmComplete": "Confirm completion? Payment will be released to testers who completed 14 days.",
+        "confirmDispute": "Open a dispute? The campaign will be paused for admin review.",
+        "errorGeneric": "Error processing action. Please try again."
+      }
+    },
     "campaigns": {
       "title": "My Campaigns",
       "total": "{count} campaign(s) total",
@@ -176,7 +206,69 @@
       "title": "New Campaign",
       "subtitle": "Fill in your app details and start recruiting testers.",
       "placeholder": "Campaign creation form",
-      "milestone": "Available in Milestone 3 (Stripe integration)."
+      "milestone": "Available in Milestone 3 (Stripe integration).",
+      "summary": {
+        "slots": "{total} slots · minimum {min} testers",
+        "days": "{days}-day monitored retention",
+        "payout": "~${amount} per completing tester"
+      },
+      "form": {
+        "appName": "App Name",
+        "appNamePlaceholder": "e.g. My Amazing App",
+        "appUrl": "App Link (Play Store or internal)",
+        "appUrlPlaceholder": "https://play.google.com/store/apps/details?id=...",
+        "googleGroupUrl": "Google Group Link (optional)",
+        "googleGroupUrlPlaceholder": "https://groups.google.com/g/...",
+        "googleGroupUrlHint": "Required for closed testing on Google Play Console.",
+        "instructions": "Instructions for testers (optional)",
+        "instructionsPlaceholder": "e.g. Install the app, create an account, use feature X for at least 10 minutes a day.",
+        "submit": "Continue to payment ($30)",
+        "submitting": "Redirecting to Stripe...",
+        "priceNote": "Amount charged: ${price} USD via Stripe.",
+        "errorGeneric": "Error creating campaign. Please try again."
+      }
+    },
+    "taskDetail": {
+      "back": "Available tasks",
+      "viewApp": "View App",
+      "instructions": "Instructions",
+      "completed": "Task completed! Payment has been added to your wallet.",
+      "accept": {
+        "title": "Accept this task",
+        "duration": "Duration",
+        "days": "days",
+        "payout": "Payout",
+        "emailLabel": "Your Google Play email",
+        "emailHint": "This email will be shared with the developer to add you to the test.",
+        "submit": "Accept Task",
+        "submitting": "Accepting...",
+        "errorGeneric": "Error accepting task. Please try again."
+      },
+      "progress": {
+        "title": "14-day progress",
+        "elapsed": "{days} day(s) elapsed",
+        "remaining": "{days} day(s) remaining",
+        "lastProof": "Last proof submitted {days} day(s) ago.",
+        "proofOverdue": "Attention! No proof submitted for {days} day(s).",
+        "noProofYet": "You haven't submitted any proof yet."
+      },
+      "proofs": {
+        "title": "Submitted proofs",
+        "approved": "Approved",
+        "code": "Code"
+      },
+      "actions": {
+        "start": "I started! Begin timer",
+        "starting": "Starting...",
+        "submitProof": "Submit installation proof",
+        "submitting": "Submitting...",
+        "verificationCode": "Verification code (if available)",
+        "verificationCodePlaceholder": "e.g. ABC-123",
+        "notes": "Notes",
+        "notesPlaceholder": "e.g. App installed and working normally.",
+        "errorGeneric": "Error processing action. Please try again.",
+        "proofSuccess": "Proof submitted successfully!"
+      }
     },
     "tasks": {
       "title": "Available Tasks",
@@ -227,7 +319,16 @@
       "testers": "{count} tester(s)",
       "updatedAt": "Updated on {date}",
       "milestone": "Manual dispute resolution available in Milestone 3.",
-      "status": "Under Review"
+      "status": "Under Review",
+      "actions": {
+        "approveTesters": "Pay testers",
+        "approving": "Paying...",
+        "refundDev": "Refund dev",
+        "refunding": "Refunding...",
+        "confirmApprove": "Confirm: pay all active testers for this campaign?",
+        "confirmRefund": "Confirm: refund the developer and cancel the campaign?",
+        "errorGeneric": "Error processing resolution. Please try again."
+      }
     },
     "layout": {
       "nav": {
