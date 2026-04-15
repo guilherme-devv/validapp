@@ -1,10 +1,7 @@
 import Stripe from "stripe";
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error("STRIPE_SECRET_KEY não configurada");
-}
-
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+// Validated at runtime (not import time) to allow Next.js build without secrets
+export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
   apiVersion: "2025-02-24.acacia",
   typescript: true,
 });

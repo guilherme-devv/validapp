@@ -19,3 +19,14 @@ jobs:
       - run: npm run lint
       - run: npm run type-check
       - run: npm run build
+        env:
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_placeholder
+          CLERK_SECRET_KEY: sk_test_placeholder
+          NEXT_PUBLIC_CLERK_SIGN_IN_URL: /login
+          NEXT_PUBLIC_CLERK_SIGN_UP_URL: /register
+          NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL: /auth/callback
+          NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL: /auth/callback
+          STRIPE_SECRET_KEY: sk_test_placeholder
+          NEXT_PUBLIC_STRIPE_PUBLIC_KEY: pk_test_placeholder
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/validapp
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
