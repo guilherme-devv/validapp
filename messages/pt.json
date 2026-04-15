@@ -160,6 +160,36 @@
         "disputesDesc": "{count} disputa(s) aguardando análise."
       }
     },
+    "campaignDetail": {
+      "paymentSuccess": "Pagamento confirmado! Sua campanha está ativa e já aparece para os testadores.",
+      "viewApp": "Ver App",
+      "viewGroup": "Ver Google Group",
+      "instructions": "Instruções para testadores",
+      "testers": "Testadores inscritos",
+      "noTesters": "Nenhum testador inscrito ainda. Aguarde — sua campanha está visível na vitrine.",
+      "copyEmail": "Copiar e-mail",
+      "createdAt": "Criada em {date}",
+      "stats": {
+        "testers": "Testadores",
+        "active": "Em andamento",
+        "completed": "Concluídos"
+      },
+      "table": {
+        "email": "E-mail Google Play",
+        "name": "Nome",
+        "status": "Status",
+        "acceptedAt": "Entrou em"
+      },
+      "actions": {
+        "complete": "Marcar como Concluída",
+        "completing": "Concluindo...",
+        "dispute": "Abrir Disputa",
+        "disputing": "Abrindo...",
+        "confirmComplete": "Confirmar conclusão? O pagamento será liberado para os testadores que completaram os 14 dias.",
+        "confirmDispute": "Abrir uma disputa? A campanha será pausada para análise pelo admin.",
+        "errorGeneric": "Erro ao processar ação. Tente novamente."
+      }
+    },
     "campaigns": {
       "title": "Minhas Campanhas",
       "total": "{count} campanha(s) no total",
@@ -176,7 +206,69 @@
       "title": "Nova Campanha",
       "subtitle": "Preencha os dados do seu app e inicie o recrutamento de testadores.",
       "placeholder": "Formulário de criação de campanha",
-      "milestone": "Disponível no Milestone 3 (integração com Stripe)."
+      "milestone": "Disponível no Milestone 3 (integração com Stripe).",
+      "summary": {
+        "slots": "{total} vagas · mínimo de {min} testadores",
+        "days": "{days} dias de retenção monitorados",
+        "payout": "~${amount} por testador concluinte"
+      },
+      "form": {
+        "appName": "Nome do App",
+        "appNamePlaceholder": "Ex: Meu App Incrível",
+        "appUrl": "Link do App (Play Store ou interno)",
+        "appUrlPlaceholder": "https://play.google.com/store/apps/details?id=...",
+        "googleGroupUrl": "Link do Google Group (opcional)",
+        "googleGroupUrlPlaceholder": "https://groups.google.com/g/...",
+        "googleGroupUrlHint": "Necessário para testes fechados no Google Play Console.",
+        "instructions": "Instruções para os testadores (opcional)",
+        "instructionsPlaceholder": "Ex: Instale o app, crie uma conta, use a função X por pelo menos 10 minutos por dia.",
+        "submit": "Continuar para pagamento ($30)",
+        "submitting": "Redirecionando para o Stripe...",
+        "priceNote": "Valor cobrado: ${price} USD via Stripe.",
+        "errorGeneric": "Erro ao criar campanha. Tente novamente."
+      }
+    },
+    "taskDetail": {
+      "back": "Tarefas disponíveis",
+      "viewApp": "Ver App",
+      "instructions": "Instruções",
+      "completed": "Tarefa concluída! O pagamento foi adicionado à sua carteira.",
+      "accept": {
+        "title": "Aceitar esta tarefa",
+        "duration": "Duração",
+        "days": "dias",
+        "payout": "Remuneração",
+        "emailLabel": "Seu e-mail do Google Play",
+        "emailHint": "Este e-mail será compartilhado com o desenvolvedor para adicioná-lo ao teste.",
+        "submit": "Aceitar Tarefa",
+        "submitting": "Aceitando...",
+        "errorGeneric": "Erro ao aceitar tarefa. Tente novamente."
+      },
+      "progress": {
+        "title": "Progresso dos 14 dias",
+        "elapsed": "{days} dia(s) decorrido(s)",
+        "remaining": "{days} dia(s) restante(s)",
+        "lastProof": "Última prova enviada há {days} dia(s).",
+        "proofOverdue": "Atenção! Faz {days} dia(s) sem enviar prova.",
+        "noProofYet": "Você ainda não enviou nenhuma prova."
+      },
+      "proofs": {
+        "title": "Provas enviadas",
+        "approved": "Aprovada",
+        "code": "Código"
+      },
+      "actions": {
+        "start": "Comecei! Iniciar cronômetro",
+        "starting": "Iniciando...",
+        "submitProof": "Enviar prova de instalação",
+        "submitting": "Enviando...",
+        "verificationCode": "Código de verificação (se disponível)",
+        "verificationCodePlaceholder": "Ex: ABC-123",
+        "notes": "Observações",
+        "notesPlaceholder": "Ex: App instalado e funcionando normalmente.",
+        "errorGeneric": "Erro ao processar ação. Tente novamente.",
+        "proofSuccess": "Prova enviada com sucesso!"
+      }
     },
     "tasks": {
       "title": "Tarefas Disponíveis",
@@ -227,7 +319,16 @@
       "testers": "{count} testador(es)",
       "updatedAt": "Atualizada em {date}",
       "milestone": "Resolução manual de disputas disponível no Milestone 3.",
-      "status": "Em revisão"
+      "status": "Em revisão",
+      "actions": {
+        "approveTesters": "Pagar testadores",
+        "approving": "Pagando...",
+        "refundDev": "Reembolsar dev",
+        "refunding": "Reembolsando...",
+        "confirmApprove": "Confirmar: pagar todos os testadores ativos desta campanha?",
+        "confirmRefund": "Confirmar: reembolsar o desenvolvedor e cancelar a campanha?",
+        "errorGeneric": "Erro ao processar resolução. Tente novamente."
+      }
     },
     "layout": {
       "nav": {
