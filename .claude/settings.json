@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(git -C /Users/josevelososoares/Downloads/ValidApp add Dockerfile)",
+      "Bash(git commit *)",
+      "Bash(git push *)"
     ]
   }
 }
