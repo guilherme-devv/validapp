@@ -15,6 +15,12 @@ export default clerkMiddleware(async (auth, req: NextRequest) => {
   if (isProtectedRoute(req)) {
     await auth.protect();
   }
+
+  // Skip next-intl for API routes — they don't need locale prefixing
+  if (req.nextUrl.pathname.startsWith("/api/")) {
+    return;
+  }
+
   return intlMiddleware(req);
 });
 
