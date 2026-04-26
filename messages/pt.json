@@ -1,4 +1,15 @@
 {
+  "onboarding": {
+    "title": "Bem-vindo ao ValidApp",
+    "subtitle": "Como você pretende usar a plataforma? Você pode selecionar os dois.",
+    "tester": "Testador",
+    "testerDesc": "Instale apps e ganhe dinheiro",
+    "developer": "Desenvolvedor",
+    "developerDesc": "Recrute testadores para o seu app",
+    "submit": "Continuar",
+    "submitting": "Salvando...",
+    "error": "Erro ao salvar sua seleção. Tente novamente."
+  },
   "nav": {
     "signIn": "Entrar",
     "getStarted": "Começar agora"

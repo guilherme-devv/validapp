@@ -21,8 +21,11 @@ export default async function HomePage() {
   if (userId) {
     const user = await prisma.user.findUnique({
       where: { clerkId: userId },
-      select: { role: true },
+      select: { role: true, onboardingDone: true },
     });
+    if (!user?.onboardingDone) {
+      redirect("/onboarding");
+    }
     const role = user?.role ?? UserRole.TESTER;
     const dashboardPath = role === UserRole.DEVELOPER ? "/dev" : role === UserRole.ADMIN ? "/admin" : "/tester";
     redirect(dashboardPath);

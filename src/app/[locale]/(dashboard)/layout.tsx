@@ -22,7 +22,7 @@ export default async function DashboardLayout({
 
   let user = await prisma.user.findUnique({
     where: { clerkId: userId },
-    select: { role: true, name: true },
+    select: { role: true, name: true, onboardingDone: true },
   });
 
   if (!user) {
@@ -37,10 +37,14 @@ export default async function DashboardLayout({
           where: { clerkId: userId },
           create: { clerkId: userId, email: primaryEmail, name, avatarUrl: clerkUser.imageUrl, role: UserRole.TESTER },
           update: {},
-          select: { role: true, name: true },
+          select: { role: true, name: true, onboardingDone: true },
         });
       }
     }
+  }
+
+  if (!user?.onboardingDone) {
+    redirect(`/${locale}/onboarding`);
   }
 
   const role = user?.role ?? UserRole.TESTER;
