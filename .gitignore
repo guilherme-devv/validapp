@@ -44,6 +44,9 @@ prisma/migrations/dev/
 *.swp
 *.swo
 
+# Claude Code
+.claude/
+
 # OS
 .DS_Store
 .DS_Store?
