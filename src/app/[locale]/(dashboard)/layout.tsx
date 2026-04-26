@@ -22,7 +22,7 @@ export default async function DashboardLayout({
 
   let user = await prisma.user.findUnique({
     where: { clerkId: userId },
-    select: { role: true, name: true, onboardingDone: true },
+    select: { role: true, name: true },
   });
 
   if (!user) {
@@ -37,34 +37,26 @@ export default async function DashboardLayout({
           where: { clerkId: userId },
           create: { clerkId: userId, email: primaryEmail, name, avatarUrl: clerkUser.imageUrl, role: UserRole.TESTER },
           update: {},
-          select: { role: true, name: true, onboardingDone: true },
+          select: { role: true, name: true },
         });
       }
     }
   }
 
-  if (!user?.onboardingDone) {
-    redirect(`/${locale}/onboarding`);
-  }
-
   const role = user?.role ?? UserRole.TESTER;
 
-  const devLinks = [
+  const userLinks = [
     { href: "/dev", label: t("nav.dashboard") },
     { href: "/dev/campaigns", label: t("nav.campaigns") },
     { href: "/dev/campaigns/new", label: t("nav.newCampaign") },
-  ];
-
-  const testerLinks = [
     { href: "/tester", label: t("nav.testerDashboard") },
     { href: "/tester/tasks", label: t("nav.tasks") },
     { href: "/tester/wallet", label: t("nav.wallet") },
   ];
 
   const navLinks: Record<UserRole, { href: string; label: string }[]> = {
-    // Developers also see tester links — they can earn credits testing other apps
-    DEVELOPER: [...devLinks, ...testerLinks],
-    TESTER: testerLinks,
+    DEVELOPER: userLinks,
+    TESTER: userLinks,
     ADMIN: [
       { href: "/admin", label: t("nav.dashboard") },
       { href: "/admin/campaigns", label: t("nav.adminCampaigns") },
@@ -94,9 +86,6 @@ export default async function DashboardLayout({
           </div>
           <div className="flex items-center gap-4">
             <LocaleSwitcher />
-            <span className="text-xs text-muted-foreground bg-muted px-2 py-1 rounded-full">
-              {t(`roles.${role}`)}
-            </span>
             <UserButton />
           </div>
         </div>

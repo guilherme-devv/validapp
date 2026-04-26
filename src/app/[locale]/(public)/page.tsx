@@ -12,23 +12,12 @@ import {
 import LocaleSwitcher from "@/components/shared/LocaleSwitcher";
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { prisma } from "@/lib/prisma";
-import { UserRole } from "@prisma/client";
 
 export default async function HomePage() {
   const { userId } = await auth();
 
   if (userId) {
-    const user = await prisma.user.findUnique({
-      where: { clerkId: userId },
-      select: { role: true, onboardingDone: true },
-    });
-    if (!user?.onboardingDone) {
-      redirect("/onboarding");
-    }
-    const role = user?.role ?? UserRole.TESTER;
-    const dashboardPath = role === UserRole.DEVELOPER ? "/dev" : role === UserRole.ADMIN ? "/admin" : "/tester";
-    redirect(dashboardPath);
+    redirect("/dev");
   }
 
   const t = await getTranslations();
