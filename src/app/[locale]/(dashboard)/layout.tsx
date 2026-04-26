@@ -45,17 +45,22 @@ export default async function DashboardLayout({
 
   const role = user?.role ?? UserRole.TESTER;
 
+  const devLinks = [
+    { href: "/dev", label: t("nav.dashboard") },
+    { href: "/dev/campaigns", label: t("nav.campaigns") },
+    { href: "/dev/campaigns/new", label: t("nav.newCampaign") },
+  ];
+
+  const testerLinks = [
+    { href: "/tester", label: t("nav.testerDashboard") },
+    { href: "/tester/tasks", label: t("nav.tasks") },
+    { href: "/tester/wallet", label: t("nav.wallet") },
+  ];
+
   const navLinks: Record<UserRole, { href: string; label: string }[]> = {
-    DEVELOPER: [
-      { href: "/dev", label: t("nav.dashboard") },
-      { href: "/dev/campaigns", label: t("nav.campaigns") },
-      { href: "/dev/campaigns/new", label: t("nav.newCampaign") },
-    ],
-    TESTER: [
-      { href: "/tester", label: t("nav.dashboard") },
-      { href: "/tester/tasks", label: t("nav.tasks") },
-      { href: "/tester/wallet", label: t("nav.wallet") },
-    ],
+    // Developers also see tester links — they can earn credits testing other apps
+    DEVELOPER: [...devLinks, ...testerLinks],
+    TESTER: testerLinks,
     ADMIN: [
       { href: "/admin", label: t("nav.dashboard") },
       { href: "/admin/campaigns", label: t("nav.adminCampaigns") },
